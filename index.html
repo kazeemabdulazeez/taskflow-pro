@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Pro | Smart Productivity App</title>
+
+    <meta name="description"
+          content="TaskFlow Pro is a modern productivity application for organizing tasks, tracking progress and improving daily workflow.">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<!--==================================
+            Sidebar
+===================================-->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <i class="fas fa-check-circle"></i>
+
+        <h2>TaskFlow</h2>
+
+    </div>
+
+    <ul class="menu">
+
+        <li class="menu-item active"
+            data-section="dashboard">
+
+            <i class="fas fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </li>
+
+        <li class="menu-item"
+            data-section="tasks">
+
+            <i class="fas fa-list-check"></i>
+
+            <span>My Tasks</span>
+
+        </li>
+
+        <li class="menu-item"
+            data-section="important">
+
+            <i class="fas fa-star"></i>
+
+            <span>Important</span>
+
+        </li>
+
+        <li class="menu-item"
+            data-section="today">
+
+            <i class="fas fa-calendar-day"></i>
+
+            <span>Today</span>
+
+        </li>
+
+        <li class="menu-item"
+            data-section="settings">
+
+            <i class="fas fa-gear"></i>
+
+            <span>Settings</span>
+
+        </li>
+
+    </ul>
+
+</aside>
+
+<!--==================================
+            Main Content
+===================================-->
+
+<main class="main-content">
+
+<!--==================================
+            Top Bar
+===================================-->
+
+<header class="top-bar">
+
+<div>
+
+<h1>
+
+Welcome Back 👋
+
+</h1>
+
+<p id="currentDate"></p>
+
+</div>
+
+<div class="top-actions">
+
+<button id="themeToggle">
+
+<i class="fas fa-moon"></i>
+
+</button>
+
+</div>
+
+</header>
+<!--==================================
+            Dashboard
+===================================-->
+
+<section id="dashboardSection"
+         class="page-section active-section">
+
+<div class="stats">
+
+<div class="card">
+
+<i class="fas fa-list"></i>
+
+<h2 id="totalTasks">
+
+0
+
+</h2>
+
+<p>Total Tasks</p>
+
+</div>
+
+<div class="card">
+
+<i class="fas fa-circle-check"></i>
+
+<h2 id="completedTasks">
+
+0
+
+</h2>
+
+<p>Completed</p>
+
+</div>
+
+<div class="card">
+
+<i class="fas fa-hourglass-half"></i>
+
+<h2 id="pendingTasks">
+
+0
+
+</h2>
+
+<p>Pending</p>
+
+</div>
+
+<div class="card">
+
+<i class="fas fa-chart-line"></i>
+
+<h2 id="progressPercent">
+
+0%
+
+</h2>
+
+<p>Progress</p>
+
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<h2>
+
+Today's Progress
+
+</h2>
+
+<div class="progress-bar">
+
+<div id="progressFill">
+
+</div>
+
+</div>
+
+<p id="progressText">
+
+0%
+
+</p>
+
+</div>
+
+<div class="dashboard-card">
+
+<h2>
+
+Quick Summary
+
+</h2>
+
+<ul>
+
+<li>
+
+⭐ High Priority:
+
+<span id="highPriorityCount">
+
+0
+
+</span>
+
+</li>
+
+<li>
+
+📅 Due Today:
+
+<span id="todayCount">
+
+0
+
+</span>
+
+</li>
+
+<li>
+
+✅ Completed:
+
+<span id="completedCount">
+
+0
+
+</span>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==================================
+            My Tasks
+===================================-->
+
+<section id="tasksSection"
+         class="page-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            My Tasks
+
+        </h2>
+
+    </div>
+
+    <!-- Add Task -->
+
+    <div class="task-input">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a new task...">
+
+            <select id="category">
+
+                <option value="Study">Study</option>
+
+                <option value="Work">Work</option>
+
+                <option value="Personal">Personal</option>
+
+                <option value="Shopping">Shopping</option>
+
+            </select>
+
+            <select id="priority">
+
+                <option value="High">High</option>
+
+                <option value="Medium">Medium</option>
+
+                <option value="Low">Low</option>
+
+            </select>
+
+            <input
+                type="date"
+                id="dueDate">
+
+            <button id="addTask">
+
+                <i class="fas fa-plus"></i>
+
+                Add Task
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Search & Filters -->
+
+    <div class="task-toolbar">
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchTask"
+                placeholder="Search tasks...">
+
+        </div>
+
+        <div class="filters">
+
+            <button
+                class="filter-btn active"
+                data-filter="all">
+
+                All
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="active">
+
+                Active
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="completed">
+
+                Completed
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="high">
+
+                High Priority
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Task List -->
+
+    <div
+        id="taskList"
+        class="task-list">
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+        id="emptyState"
+        class="empty-state">
+
+        <i class="fas fa-clipboard-list"></i>
+
+        <h2>
+
+            No Tasks Yet
+
+        </h2>
+
+        <p>
+
+            Add your first task to get started.
+
+        </p>
+
+    </div>
+
+    <button
+        id="clearCompleted"
+        class="danger-btn">
+
+        <i class="fas fa-trash"></i>
+
+        Clear Completed
+
+    </button>
+
+</section>
+
+<!--==================================
+            Important
+===================================-->
+
+<section id="importantSection"
+         class="page-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            ⭐ Important Tasks
+
+        </h2>
+
+    </div>
+
+    <div id="importantTaskList"
+         class="task-list">
+
+    </div>
+
+    <div class="empty-state">
+
+        <i class="fas fa-star"></i>
+
+        <h2>
+
+            No High Priority Tasks
+
+        </h2>
+
+    </div>
+
+</section>
+
+<!--==================================
+            Today
+===================================-->
+
+<section id="todaySection"
+         class="page-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            📅 Today's Tasks
+
+        </h2>
+
+    </div>
+
+    <div id="todayTaskList"
+         class="task-list">
+
+    </div>
+
+    <div class="empty-state">
+
+        <i class="fas fa-calendar-day"></i>
+
+        <h2>
+
+            Nothing Scheduled Today
+
+        </h2>
+
+    </div>
+
+</section>
+
+<!--==================================
+            Settings
+===================================-->
+
+<section id="settingsSection"
+         class="page-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            Settings
+
+        </h2>
+
+    </div>
+
+    <div class="settings-grid">
+
+        <div class="setting-card">
+
+            <i class="fas fa-moon"></i>
+
+            <div>
+
+                <h3>Dark Mode</h3>
+
+                <p>Switch between light and dark themes.</p>
+
+            </div>
+
+            <button id="themeToggleSettings">
+
+                Toggle
+
+            </button>
+
+        </div>
+
+        <div class="setting-card">
+
+            <i class="fas fa-file-export"></i>
+
+            <div>
+
+                <h3>Export Tasks</h3>
+
+                <p>Download all your tasks as a JSON file.</p>
+
+            </div>
+
+            <button id="exportTasks">
+
+                Export
+
+            </button>
+
+        </div>
+
+        <div class="setting-card">
+
+            <i class="fas fa-file-import"></i>
+
+            <div>
+
+                <h3>Import Tasks</h3>
+
+                <p>Restore tasks from a JSON file.</p>
+
+            </div>
+
+            <input
+                type="file"
+                id="importTasks"
+                accept=".json">
+
+        </div>
+
+        <div class="setting-card">
+
+            <i class="fas fa-trash"></i>
+
+            <div>
+
+                <h3>Delete All Tasks</h3>
+
+                <p>Permanently remove every task.</p>
+
+            </div>
+
+            <button id="deleteAllTasks"
+                    class="danger-btn">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!--==================================
+            Footer
+===================================-->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 TaskFlow Pro
+
+        |
+
+        Designed & Developed by
+
+        <strong>
+
+            Kazeem Abdulazeez
+
+        </strong>
+
+    </p>
+
+</footer>
+
+<!--==================================
+            Scroll To Top
+===================================-->
+
+<button id="scrollTop">
+
+    <i class="fas fa-arrow-up"></i>
+
+</button>
+
+<!--==================================
+            Loader
+===================================-->
+
+<div id="loader">
+
+    <div class="spinner"></div>
+
+    <h2>
+
+        TaskFlow Pro
+
+    </h2>
+
+</div>
+
+<!--==================================
+            JavaScript
+===================================-->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
